@@ -1,0 +1,22 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <Style src="project://database/Assets/Editor/IconThumbnailEditor.uss?fileID=7433441132597879392&amp;guid=4d77d1634f071724c8d8968c125b93cc&amp;type=3#IconThumbnailEditor" />
+    <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: row; padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px;">
+        <ui:ListView name="List" header-title="Elements" show-foldout-header="true" show-border="true" allow-add="false" allow-remove="false" show-bound-collection-size="false" style="width: 241px; background-color: rgba(0, 0, 0, 0.13); border-right-width: 2px; padding-top: 3px; padding-right: 3px; padding-bottom: 3px; padding-left: 3px; flex-grow: 0;" />
+        <ui:VisualElement name="Content" data-source-type="IconThumbnailEditor, Assembly-CSharp-Editor" style="flex-grow: 1; border-left-width: 2px; margin-top: 5px; margin-right: 5px; margin-bottom: 5px; margin-left: 5px;">
+            <ui:Button text="Save" name="SaveBtn" style="align-self: flex-end;" />
+            <ui:Label text="Label" name="Header" style="font-size: 21px; color: rgb(177, 212, 255); height: 29px;">
+                <Bindings>
+                    <ui:DataBinding property="text" data-source-path="m_selectedAsset.label" binding-mode="ToTarget" />
+                </Bindings>
+            </ui:Label>
+            <ui:VisualElement name="Output" style="flex-grow: 0; align-self: center; width: 256px; height: 256px;">
+                <Bindings>
+                    <ui:DataBinding property="style.backgroundImage" data-source-path="m_previewTexture" binding-mode="ToTarget" />
+                </Bindings>
+            </ui:VisualElement>
+            <ui:Vector3Field label="Camera Position" name="CameraPosition" />
+            <ui:Vector3Field label="Camera Rotation" name="CameraRotation" />
+            <ui:Slider label="Object Rotation" value="42" high-value="360" name="ObjectRotation" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
